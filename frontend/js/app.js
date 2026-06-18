@@ -8,7 +8,7 @@ const renderNav = () => {
         ${user ? `<a href="/profile.html?username=${user.username}">Profile</a>` : ''}
         ${user ? `<a href="/create.html">Create</a>` : ''}
         ${user ? `<button class="btn ghost" id="logoutBtn">Logout</button>` : `<a href="/login.html">Login</a><a class="btn" href="/register.html">Create Account</a>`}
-        <button class="icon-btn" id="themeToggle" title="Toggle dark mode">◐</button>
+        <button class="icon-btn" id="themeToggle" title="Toggle dark mode">Theme</button>
       </div>
     </div>`;
   document.querySelector('#logoutBtn')?.addEventListener('click', async () => {
@@ -25,10 +25,20 @@ const renderNav = () => {
 const renderFooter = () => {
   document.querySelector('#app-footer').innerHTML = `
     <footer class="footer"><div class="container footer-grid">
-      <div><h2>SocialSphere</h2><p>Demo-ready social media app with profiles, posts, likes, comments, and secure auth.</p></div>
+      <div><h2>SocialSphere</h2><p>A polished social network experience with profiles, posts, likes, comments, and secure auth.</p></div>
       <div><strong>Explore</strong><a href="/">Feed</a><a href="/create.html">Create Post</a></div>
-      <div><strong>Demo</strong><a href="/profile.html?username=mayacreates">Creator Profile</a><a href="/post.html?id=post-1">Featured Post</a></div>
+      <div><strong>Community</strong><a href="/profile.html?username=mayacreates">Creator Profile</a><a href="/post.html?id=post-1">Featured Post</a></div>
     </div></footer>`;
+};
+
+const syncSession = async () => {
+  if (!API.token) return;
+  try {
+    const data = await API.request('/auth/me');
+    API.setSession(data);
+  } catch (_error) {
+    API.clearSession();
+  }
 };
 
 const postCard = (post) => `
@@ -36,16 +46,16 @@ const postCard = (post) => `
     <div class="card-body">
       <div class="post-head">
         <a href="/profile.html?username=${post.author.username}"><img class="avatar" src="${post.author.avatar}" alt="${post.author.name}"></a>
-        <div><a href="/profile.html?username=${post.author.username}"><strong>${post.author.name}</strong></a><br><span class="muted">@${post.author.username} · ${timeAgo(post.createdAt)}</span></div>
+        <div><a href="/profile.html?username=${post.author.username}"><strong>${post.author.name}</strong></a><br><span class="muted">@${post.author.username} - ${timeAgo(post.createdAt)}</span></div>
       </div>
       <p>${post.content}</p>
       <div>${(post.tags || []).map((tag) => `<span class="tag">#${tag}</span>`).join('')}</div>
     </div>
     ${post.image ? `<a href="/post.html?id=${post._id}"><img class="post-img" src="${post.image}" alt="Post image" loading="lazy"></a>` : ''}
     <div class="card-body post-actions">
-      <button class="btn ghost like-btn" data-id="${post._id}">Like · ${post.likeCount}</button>
-      <a class="btn ghost" href="/post.html?id=${post._id}">Comments · ${post.commentCount}</a>
-      <a class="btn" href="/profile.html?username=${post.author.username}">Watch Profile</a>
+      <button class="btn ghost like-btn" data-id="${post._id}">Like - ${post.likeCount}</button>
+      <a class="btn ghost" href="/post.html?id=${post._id}">Comments - ${post.commentCount}</a>
+      <a class="btn" href="/profile.html?username=${post.author.username}">View Profile</a>
     </div>
   </article>`;
 
@@ -55,7 +65,7 @@ const wireLikes = () => {
       if (!API.user) return location.assign('/login.html');
       try {
         const { post } = await API.request(`/posts/${button.dataset.id}/like`, { method: 'POST' });
-        button.textContent = `Like · ${post.likeCount}`;
+        button.textContent = `Like - ${post.likeCount}`;
       } catch (error) {
         toast(error.message);
       }
@@ -79,8 +89,10 @@ const loadFeed = async () => {
 
 if (localStorage.getItem('socialsphere_theme') === 'dark') document.documentElement.classList.add('dark');
 document.addEventListener('DOMContentLoaded', () => {
-  renderNav();
-  renderFooter();
-  document.querySelector('#searchForm')?.addEventListener('submit', (event) => { event.preventDefault(); loadFeed(); });
-  loadFeed();
+  syncSession().finally(() => {
+    renderNav();
+    renderFooter();
+    document.querySelector('#searchForm')?.addEventListener('submit', (event) => { event.preventDefault(); loadFeed(); });
+    loadFeed();
+  });
 });

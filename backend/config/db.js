@@ -2,7 +2,7 @@ const mongoose = require('mongoose');
 
 const connectDB = async () => {
   if (!process.env.MONGODB_URI) {
-    console.warn('MONGODB_URI not set. Running SocialSphere with in-memory demo data.');
+    console.warn('MONGODB_URI not set. Running SocialSphere with in-memory sample data.');
     return;
   }
 

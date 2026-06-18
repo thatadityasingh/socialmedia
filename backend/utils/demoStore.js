@@ -5,13 +5,13 @@ const isDemoMode = () => !process.env.MONGODB_URI;
 const users = [
   {
     _id: 'user-demo',
-    name: 'Aarav Demo',
-    username: 'aaravdemo',
-    email: 'demo@socialsphere.dev',
-    password: bcrypt.hashSync('Demo123', 8),
+    name: 'Aarav Singh',
+    username: 'aaravwrites',
+    email: 'hello@socialsphere.dev',
+    password: bcrypt.hashSync('Social123', 8),
     avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=300&q=80',
     cover: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80',
-    bio: 'Frontend engineer sharing product ideas, travel photos, and build notes.',
+    bio: 'Frontend engineer sharing product ideas, city notes, and thoughtful build logs.',
     location: 'Delhi, India',
     website: 'https://socialsphere.dev',
     role: 'user',
@@ -69,12 +69,12 @@ const posts = [
   {
     _id: 'post-2',
     author: 'user-demo',
-    content: 'Demo profile is live. Click any card, open the author profile, like a post, and leave a comment.',
+    content: 'Spent the evening refining my profile and collecting feedback on a new community concept. Open to sharp notes.',
     image: 'https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=1200&q=80',
-    tags: ['demo', 'social', 'launch'],
+    tags: ['social', 'launch', 'product'],
     likes: ['user-creator'],
     comments: [
-      { _id: 'comment-2', user: 'user-creator', text: 'The demo flow feels ready for walkthroughs.', createdAt: new Date(Date.now() - 1400000) }
+      { _id: 'comment-2', user: 'user-creator', text: 'The profile direction feels focused. The next step is stronger onboarding.', createdAt: new Date(Date.now() - 1400000) }
     ],
     createdAt: new Date(Date.now() - 7200000)
   },

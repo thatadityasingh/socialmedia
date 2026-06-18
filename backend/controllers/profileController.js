@@ -53,7 +53,7 @@ const toggleFollow = async (req, res, next) => {
       target.followers = following ? target.followers.filter((id) => id !== current._id) : [...target.followers, current._id];
       return res.json({ profile: demo.publicUser(target), following: !following });
     }
-    res.json({ message: 'Follow toggle is available in demo mode and can be extended for MongoDB.' });
+    res.json({ message: 'Follow toggle is available with the in-memory store and can be extended for MongoDB.' });
   } catch (error) {
     next(error);
   }

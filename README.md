@@ -1,8 +1,8 @@
 # SocialSphere
 
-SocialSphere is a deployable social media web app built with HTML, CSS, vanilla JavaScript, Express.js, MongoDB, and Mongoose. It includes login, create account, profiles, demo posts, post detail pages, likes, comments, follow actions, search, and an admin-ready backend structure.
+SocialSphere is a deployable social media web app built with HTML, CSS, vanilla JavaScript, Express.js, MongoDB, and Mongoose. It includes login, create account, profiles, sample posts, post detail pages, likes, comments, follow actions, search, and an admin-ready backend structure.
 
-The app runs immediately in demo mode when `MONGODB_URI` is empty. Add a MongoDB Atlas URI to persist data.
+The app runs immediately with in-memory sample content when `MONGODB_URI` is empty. Add a MongoDB Atlas URI to persist data.
 
 ## Quick Start
 
@@ -14,9 +14,9 @@ npm run dev
 
 Open [http://localhost:5050](http://localhost:5050).
 
-## Demo Accounts
+## Sample Accounts
 
-- User: `demo@socialsphere.dev` / `Demo123`
+- User: `hello@socialsphere.dev` / `Social123`
 - Creator: `creator@socialsphere.dev` / `Creator123`
 - Admin: `admin@socialsphere.dev` / `Admin123`
 
@@ -36,4 +36,4 @@ Render is the recommended deployment target:
 3. Start command: `npm start`
 4. Set `NODE_ENV=production`, `COOKIE_SECURE=true`, `JWT_SECRET`, `CLIENT_ORIGIN`, and optionally `MONGODB_URI`.
 
-If `MONGODB_URI` is omitted, the app still runs with in-memory demo data, but data resets on restart.
+If `MONGODB_URI` is omitted, the app still runs with in-memory sample data, but data resets on restart.

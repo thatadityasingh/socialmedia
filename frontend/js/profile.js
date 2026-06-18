@@ -11,7 +11,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         <img class="profile-cover" src="${profile.cover}" alt="${profile.name} cover">
         <div class="profile-top">
           <img class="avatar" src="${profile.avatar}" alt="${profile.name}">
-          <div><h1>${profile.name}</h1><p class="muted">@${profile.username}</p><p>${profile.bio}</p><p class="muted">${profile.location || ''} ${profile.website ? `· ${profile.website}` : ''}</p></div>
+          <div><h1>${profile.name}</h1><p class="muted">@${profile.username}</p><p>${profile.bio}</p><p class="muted">${profile.location || ''} ${profile.website ? `- ${profile.website}` : ''}</p></div>
           ${API.user && !isMe ? `<button class="btn" id="followBtn">Follow</button>` : `<a class="btn ghost" href="/create.html">Create Post</a>`}
         </div>
       </section>
